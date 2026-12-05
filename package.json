@@ -1,0 +1,41 @@
+{
+  "name": "@pgnlabs/crypto",
+  "version": "0.1-alpha",
+  "license": "AGPL-3.0-only",
+  "author": "PGN Labs <tech@pgnlabs-br.net>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pgnlabs/pgl-crypto-nodejs"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=23.5.0"
+  },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test": "node --test",
+    "check:rust": "cargo fmt --check && cargo test --no-default-features"
+  },
+  "main": "./node/secure.cjs",
+  "types": "./node/secure.d.ts",
+  "exports": {
+    ".": {
+      "types": "./node/secure.d.ts",
+      "require": "./node/secure.cjs",
+      "default": "./node/secure.cjs"
+    }
+  },
+  "files": [
+    "./node/secure.cjs",
+    "./node/secure.d.ts",
+    "./node/index.js",
+    "**/pgl_crypto_native.*.node",
+    "README.md"
+  ],
+  "napi": {
+    "binaryName": "pgl_crypto_native"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.11.1"
+  }
+}
